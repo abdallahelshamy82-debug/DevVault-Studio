@@ -121,7 +121,10 @@ export function JsonViewer({ rawText, isJson, searchQuery }: JsonViewerProps) {
   }, [formattedLines, query]);
 
   return (
-    <div className="font-mono text-xs leading-5 ltr-data overflow-auto max-h-[430px] rounded-lg bg-canvas border border-stroke p-3">
+    <div
+      dir="ltr"
+      className="font-mono text-xs leading-5 ltr-data overflow-auto max-h-[430px] rounded-lg bg-canvas border border-stroke p-3"
+    >
       {displayLines.map((row) => (
         <div
           key={row.lineNumber}

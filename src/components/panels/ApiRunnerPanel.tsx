@@ -121,6 +121,20 @@ const LIVE_API_PRESETS: PresetItem[] = [
   },
 ];
 
+function getAssertionOperator(kind: AssertionKind): string {
+  switch (kind) {
+    case "latency_lt":
+      return "<";
+    case "header_contains":
+    case "body_contains":
+      return "contains";
+    case "json_path_exists":
+      return "exists";
+    default:
+      return "==";
+  }
+}
+
 export function ApiRunnerPanel({
   t,
   request,
@@ -439,6 +453,7 @@ export function ApiRunnerPanel({
               </button>
             </div>
             <textarea
+              dir="ltr"
               value={curlText}
               onChange={(e) => setCurlText(e.target.value)}
               rows={3}
@@ -487,6 +502,7 @@ export function ApiRunnerPanel({
           className="flex flex-col sm:flex-row gap-2.5"
         >
           <select
+            dir="ltr"
             value={request.method}
             onChange={(e) =>
               onChangeRequest({ ...request, method: e.target.value as HttpMethod })
@@ -502,6 +518,7 @@ export function ApiRunnerPanel({
           </select>
 
           <input
+            dir="ltr"
             type="text"
             value={request.url}
             onChange={(e) => onChangeRequest({ ...request, url: e.target.value })}
@@ -526,6 +543,7 @@ export function ApiRunnerPanel({
             <button
               key={preset.label}
               type="button"
+              dir="ltr"
               onClick={() => handleApplyPreset(preset)}
               className="px-2.5 py-1 rounded-md text-[11px] font-mono ltr-data bg-canvas-subtle hover:bg-indigo-500/15 hover:text-indigo-400 hover:border-indigo-500/35 border border-stroke text-ink-secondary inline-flex items-center gap-1.5 transition-colors"
             >
@@ -646,7 +664,10 @@ export function ApiRunnerPanel({
           {(reqTab === "params" || reqTab === "headers") && (
             <div className="space-y-2">
               {request[reqTab].map((row) => (
-                <div key={row.id} className="flex items-center gap-2">
+                <div
+                  key={row.id}
+                  className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2 sm:p-0 rounded-lg sm:rounded-none bg-canvas-subtle/40 sm:bg-transparent border border-stroke/60 sm:border-0"
+                >
                   <input
                     type="checkbox"
                     checked={row.enabled}
@@ -656,15 +677,25 @@ export function ApiRunnerPanel({
                     className="w-4 h-4 accent-indigo-500 cursor-pointer shrink-0"
                   />
                   <input
+                    dir="ltr"
                     type="text"
                     value={row.key}
                     onChange={(e) =>
                       updateKeyValue(reqTab, row.id, { key: e.target.value })
                     }
                     placeholder={reqTab === "headers" ? "Authorization" : "page"}
-                    className="w-2/5 h-9 px-3 rounded-md bg-canvas border border-stroke focus:border-indigo-500 outline-none text-xs font-mono text-ink ltr-data"
+                    className="flex-1 min-w-[140px] sm:flex-none sm:w-2/5 h-9 px-3 rounded-md bg-canvas border border-stroke focus:border-indigo-500 outline-none text-xs font-mono text-ink ltr-data"
                   />
+                  <button
+                    type="button"
+                    onClick={() => removeKeyValueRow(reqTab, row.id)}
+                    className="sm:order-last p-2 rounded-md bg-canvas-subtle hover:bg-rose-500/15 text-ink-muted hover:text-rose-500 border border-stroke transition-colors shrink-0"
+                    title={t.common.delete}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
                   <input
+                    dir="ltr"
                     type="text"
                     value={row.value}
                     onChange={(e) =>
@@ -673,16 +704,8 @@ export function ApiRunnerPanel({
                     placeholder={
                       reqTab === "headers" ? "Bearer {{API_TOKEN}}" : "1"
                     }
-                    className="flex-1 h-9 px-3 rounded-md bg-canvas border border-stroke focus:border-indigo-500 outline-none text-xs font-mono text-ink ltr-data"
+                    className="w-full sm:flex-1 h-9 px-3 rounded-md bg-canvas border border-stroke focus:border-indigo-500 outline-none text-xs font-mono text-ink ltr-data"
                   />
-                  <button
-                    type="button"
-                    onClick={() => removeKeyValueRow(reqTab, row.id)}
-                    className="p-2 rounded-md bg-canvas-subtle hover:bg-rose-500/15 text-ink-muted hover:text-rose-500 border border-stroke transition-colors shrink-0"
-                    title={t.common.delete}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
                 </div>
               ))}
               <button
@@ -859,6 +882,7 @@ export function ApiRunnerPanel({
                 </div>
               )}
               <textarea
+                dir="ltr"
                 value={request.body}
                 onChange={(e) => onChangeRequest({ ...request, body: e.target.value })}
                 rows={6}
@@ -893,19 +917,29 @@ export function ApiRunnerPanel({
             <h2 className="text-sm font-bold text-ink">{t.runner.responseTitle}</h2>
 
             {response && (
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono ltr-data">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                 <span
-                  className={`px-2.5 py-0.5 rounded-md font-bold border ${statusBadgeClass(response.status)}`}
+                  dir="ltr"
+                  className={`px-2.5 py-0.5 rounded-md font-bold border ltr-data ${statusBadgeClass(response.status)}`}
                 >
                   {response.status} {response.statusText}
                 </span>
                 <span className="px-2 py-0.5 rounded-md bg-canvas-subtle border border-stroke text-indigo-400">
-                  {t.runner.ttfb}: {response.ttfbMs}ms
+                  {t.runner.ttfb}:{" "}
+                  <span dir="ltr" className="ltr-data">
+                    {response.ttfbMs}ms
+                  </span>
                 </span>
                 <span className="px-2 py-0.5 rounded-md bg-canvas-subtle border border-stroke text-amber-500">
-                  {t.runner.totalTime}: {response.totalMs}ms
+                  {t.runner.totalTime}:{" "}
+                  <span dir="ltr" className="ltr-data">
+                    {response.totalMs}ms
+                  </span>
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-canvas-subtle border border-stroke text-ink-secondary">
+                <span
+                  dir="ltr"
+                  className="px-2 py-0.5 rounded-md bg-canvas-subtle border border-stroke text-ink-secondary ltr-data"
+                >
                   {formatBytes(response.sizeBytes)}
                 </span>
               </div>
@@ -1028,13 +1062,16 @@ export function ApiRunnerPanel({
               )}
 
               {respTab === "raw" && (
-                <pre className="font-mono text-xs ltr-data overflow-auto max-h-[430px] rounded-lg bg-canvas border border-stroke p-3 whitespace-pre-wrap break-all text-ink-secondary">
+                <pre
+                  dir="ltr"
+                  className="font-mono text-xs ltr-data overflow-auto max-h-[430px] rounded-lg bg-canvas border border-stroke p-3 whitespace-pre-wrap break-all text-ink-secondary"
+                >
                   {response.bodyText}
                 </pre>
               )}
 
               {respTab === "headers" && (
-                <div className="overflow-auto max-h-[430px] rounded-lg border border-stroke">
+                <div dir="ltr" className="overflow-auto max-h-[430px] rounded-lg border border-stroke ltr-data">
                   <table className="w-full text-xs">
                     <tbody className="divide-y divide-stroke font-mono ltr-data">
                       {Object.entries(response.headers).map(([k, v]) => (
@@ -1053,42 +1090,54 @@ export function ApiRunnerPanel({
               {respTab === "assertions" && (
                 <div className="space-y-3">
                   <div className="space-y-2 max-h-[260px] overflow-y-auto">
-                    {assertionResults.map(({ rule, passed, actual }) => (
-                      <div
-                        key={rule.id}
-                        className={`p-2.5 rounded-lg border flex items-center justify-between gap-2 text-xs ${
-                          passed
-                            ? "bg-emerald-500/10 border-emerald-500/30"
-                            : "bg-rose-500/10 border-rose-500/30"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 min-w-0 font-mono ltr-data">
-                          {passed ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                          ) : (
-                            <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
-                          )}
-                          <span className="font-bold text-ink">{rule.kind}</span>
-                          {rule.target && <span className="text-indigo-400">{rule.target}</span>}
-                          {rule.expected && <span className="text-amber-500">== {rule.expected}</span>}
+                    {assertionResults.map(({ rule, passed, actual }) => {
+                      const op = getAssertionOperator(rule.kind);
+                      return (
+                        <div
+                          key={rule.id}
+                          className={`p-2.5 rounded-lg border flex flex-wrap items-center justify-between gap-2 text-xs ${
+                            passed
+                              ? "bg-emerald-500/10 border-emerald-500/30"
+                              : "bg-rose-500/10 border-rose-500/30"
+                          }`}
+                        >
+                          <div dir="ltr" className="flex flex-wrap items-center gap-2 min-w-0 font-mono ltr-data">
+                            {passed ? (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                            ) : (
+                              <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                            )}
+                            <span className="font-bold text-ink">{rule.kind}</span>
+                            {rule.target && <span className="text-indigo-400">{rule.target}</span>}
+                            {rule.kind === "json_path_exists" ? (
+                              <span className="text-amber-500">exists</span>
+                            ) : (
+                              rule.expected && (
+                                <span className="text-amber-500">
+                                  {op} {rule.expected}
+                                  {rule.kind === "latency_lt" ? "ms" : ""}
+                                </span>
+                              )
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span dir="ltr" className="text-[11px] font-mono text-ink-secondary ltr-data">
+                              actual: {actual}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setAssertionRules((prev) => prev.filter((r) => r.id !== rule.id))
+                              }
+                              className="p-1 text-ink-muted hover:text-rose-500"
+                              title={t.common.delete}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[11px] font-mono text-ink-secondary ltr-data">
-                            actual: {actual}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setAssertionRules((prev) => prev.filter((r) => r.id !== rule.id))
-                            }
-                            className="p-1 text-ink-muted hover:text-rose-500"
-                            title={t.common.delete}
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
 
                   <form
@@ -1096,9 +1145,10 @@ export function ApiRunnerPanel({
                     className="p-2.5 rounded-lg bg-canvas-subtle border border-stroke flex flex-wrap items-center gap-2"
                   >
                     <select
+                      dir="ltr"
                       value={newRuleKind}
                       onChange={(e) => setNewRuleKind(e.target.value as AssertionKind)}
-                      className="h-8 px-2 rounded-md bg-canvas border border-stroke text-xs font-mono text-ink"
+                      className="h-8 px-2 rounded-md bg-canvas border border-stroke text-xs font-mono text-ink ltr-data"
                     >
                       <option value="status_eq">status_eq</option>
                       <option value="latency_lt">latency_lt</option>
@@ -1108,6 +1158,7 @@ export function ApiRunnerPanel({
                       <option value="body_contains">body_contains</option>
                     </select>
                     <input
+                      dir="ltr"
                       type="text"
                       value={newRuleTarget}
                       onChange={(e) => setNewRuleTarget(e.target.value)}
@@ -1115,6 +1166,7 @@ export function ApiRunnerPanel({
                       className="flex-1 min-w-[140px] h-8 px-2.5 rounded-md bg-canvas border border-stroke text-xs font-mono text-ink ltr-data"
                     />
                     <input
+                      dir="ltr"
                       type="text"
                       value={newRuleExpected}
                       onChange={(e) => setNewRuleExpected(e.target.value)}
@@ -1140,7 +1192,7 @@ export function ApiRunnerPanel({
                     </div>
                   ) : (
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono ltr-data">
+                      <div dir="ltr" className="flex flex-wrap items-center gap-2 text-[11px] font-mono ltr-data">
                         <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
                           +{diffSummary.addedCount} added
                         </span>
@@ -1155,7 +1207,7 @@ export function ApiRunnerPanel({
                         </span>
                       </div>
 
-                      <pre className="font-mono text-[11px] ltr-data overflow-auto max-h-[380px] rounded-lg bg-canvas border border-stroke p-3 space-y-0.5">
+                      <pre dir="ltr" className="font-mono text-[11px] ltr-data overflow-auto max-h-[380px] rounded-lg bg-canvas border border-stroke p-3 space-y-0.5">
                         {diffSummary.lines.map((ln, idx) => (
                           <div
                             key={idx}
@@ -1279,6 +1331,7 @@ export function ApiRunnerPanel({
                     >
                       <div className="flex items-center gap-1.5">
                         <span
+                          dir="ltr"
                           className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border ltr-data ${METHOD_COLORS[item.method]}`}
                         >
                           {item.method}
@@ -1287,7 +1340,7 @@ export function ApiRunnerPanel({
                           {item.name}
                         </span>
                       </div>
-                      <div className="text-[11px] font-mono text-ink-muted truncate mt-1 ltr-data">
+                      <div dir="ltr" className="text-[11px] font-mono text-ink-muted truncate mt-1 ltr-data">
                         {item.url}
                       </div>
                       <div className="text-[10px] text-violet-400 mt-0.5">
@@ -1319,11 +1372,12 @@ export function ApiRunnerPanel({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
+                      dir="ltr"
                       className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border ltr-data ${METHOD_COLORS[item.method]}`}
                     >
                       {item.method}
                     </span>
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono ltr-data">
+                    <div dir="ltr" className="flex items-center gap-1.5 text-[10px] font-mono ltr-data">
                       {item.status !== null && (
                         <span
                           className={
@@ -1343,7 +1397,7 @@ export function ApiRunnerPanel({
                       )}
                     </div>
                   </div>
-                  <div className="text-[11px] font-mono text-ink truncate mt-1 ltr-data">
+                  <div dir="ltr" className="text-[11px] font-mono text-ink truncate mt-1 ltr-data">
                     {item.url}
                   </div>
                 </button>

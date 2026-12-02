@@ -354,7 +354,10 @@ export function DevVaultWorkspace({ initialCloudMode = false }: DevVaultWorkspac
           ref={mainScrollRef}
           className="flex-1 overflow-y-auto vault-grid p-4 sm:p-6"
         >
-          <div className="max-w-7xl mx-auto pb-8">
+          <div
+            dir={lang === "ar" ? "rtl" : "ltr"}
+            className="max-w-7xl mx-auto pb-8"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeModule}
@@ -429,22 +432,22 @@ export function DevVaultWorkspace({ initialCloudMode = false }: DevVaultWorkspac
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             <span
               dir={lang === "ar" ? "rtl" : "ltr"}
-              className="font-sans font-medium truncate"
+              className="font-sans font-medium truncate bidi-isolate"
             >
               {cloudMode && !isElectron ? t.engineCloudOnline : t.engineOnline}
             </span>
           </span>
-          <span className="hidden md:inline-flex items-center gap-1 text-amber-500 ltr-data">
+          <span dir="ltr" className="hidden md:inline-flex items-center gap-1 text-amber-500 ltr-data">
             <Shield className="w-3 h-3" />
             AES-256-GCM • PBKDF2-SHA256
           </span>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0 ltr-data">
+        <div dir="ltr" className="flex items-center gap-3 shrink-0 ltr-data">
           <span className="hidden sm:inline text-ink-secondary">
             Env: <strong className="text-violet-400">{activeEnvName}</strong>
           </span>
-          <span>v2.0.0</span>
+          <span>v2.0.1</span>
         </div>
       </footer>
     </div>

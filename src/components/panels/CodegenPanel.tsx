@@ -94,27 +94,32 @@ export function CodegenPanel({
       </div>
 
       {/* Synced Request Summary Strip */}
-      <div className="rounded-xl bg-canvas-elevated border border-stroke p-4 shadow-panel flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+      <div className="rounded-xl bg-canvas-elevated border border-stroke p-4 shadow-panel flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 flex-1">
           <span className="text-[11px] font-semibold text-ink-muted shrink-0">
             {t.codegen.activeRequestLabel}:
           </span>
-          <span className="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 ltr-data shrink-0">
-            {request.method}
-          </span>
-          <span className="font-mono text-xs text-ink truncate ltr-data">
-            {request.url || "https://api.example.com"}
-          </span>
+          <div
+            dir="ltr"
+            className="flex items-center gap-2 min-w-0 w-full sm:w-auto sm:flex-1 ltr-data"
+          >
+            <span className="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 shrink-0">
+              {request.method}
+            </span>
+            <span className="font-mono text-xs text-ink truncate">
+              {request.url || "https://api.example.com"}
+            </span>
+          </div>
         </div>
 
-        <label className="inline-flex items-center gap-2 text-xs text-ink-secondary cursor-pointer select-none">
+        <label className="inline-flex items-center gap-2 text-xs text-ink-secondary cursor-pointer select-none shrink-0">
           <input
             type="checkbox"
             checked={maskSecrets}
             onChange={(e) => setMaskSecrets(e.target.checked)}
-            className="w-4 h-4 accent-violet-500 cursor-pointer"
+            className="w-4 h-4 accent-violet-500 cursor-pointer shrink-0"
           />
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
           <span>{t.codegen.maskSecretsLabel}</span>
         </label>
       </div>
@@ -122,7 +127,7 @@ export function CodegenPanel({
       {/* 6-Language Pill Selector + Code Output Canvas */}
       <div className="rounded-xl bg-canvas-elevated border border-stroke p-5 shadow-panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stroke">
-          <div className="flex flex-wrap gap-1.5">
+          <div dir="ltr" className="flex flex-wrap gap-1.5 ltr-data">
             {LANGUAGES.map((lang) => {
               const active = selectedLang === lang.id;
               return (
@@ -130,7 +135,7 @@ export function CodegenPanel({
                   key={lang.id}
                   type="button"
                   onClick={() => setSelectedLang(lang.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition-all ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition-all ${
                     active
                       ? "bg-indigo-500 text-white border-indigo-400 shadow-glowIndigo"
                       : "bg-canvas-subtle text-ink-secondary border-stroke hover:border-stroke-strong hover:text-ink"
@@ -187,14 +192,17 @@ export function CodegenPanel({
           transition={{ duration: 0.16 }}
           className="rounded-xl bg-canvas border border-stroke overflow-hidden"
         >
-          <div className="px-4 py-2 bg-canvas-subtle border-b border-stroke flex items-center justify-between text-[11px] font-mono text-ink-muted ltr-data">
+          <div
+            dir="ltr"
+            className="px-4 py-2 bg-canvas-subtle border-b border-stroke flex items-center justify-between text-[11px] font-mono text-ink-muted ltr-data"
+          >
             <span>{generated.filename}</span>
             <span>
               {lines.length} {t.codegen.linesCount}
             </span>
           </div>
 
-          <div className="p-4 overflow-x-auto font-mono text-xs leading-6 ltr-data">
+          <div dir="ltr" className="p-4 overflow-x-auto font-mono text-xs leading-6 ltr-data">
             {lines.map((line, i) => (
               <div key={i} className="flex gap-4 hover:bg-canvas-subtle/50 rounded px-1">
                 <span className="w-7 text-end text-[10px] text-ink-muted select-none shrink-0 pt-0.5">

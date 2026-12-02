@@ -379,16 +379,19 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold text-ink">{t.crypto.jwtInputTitle}</h2>
                 {decoded.validFormat && (
-                  <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 ltr-data">
+                  <span
+                    dir="ltr"
+                    className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 ltr-data"
+                  >
                     {decoded.alg}
                   </span>
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 {expiryInfo && (
                   <span
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 border ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 border whitespace-nowrap ${
                       expiryInfo.state === "valid"
                         ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
                         : expiryInfo.state === "expired"
@@ -396,17 +399,24 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                           : "bg-amber-500/15 text-amber-500 border-amber-500/30"
                     }`}
                   >
-                    <Clock className="w-3.5 h-3.5" />
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
                     {expiryInfo.state === "valid" && (
                       <>
-                        {t.crypto.statusValid} • {t.crypto.expiresIn}{" "}
-                        <span className="font-mono">{formatCountdown(expiryInfo.diff, lang)}</span>
+                        <span>{t.crypto.statusValid}</span>
+                        <span>•</span>
+                        <span>{t.crypto.expiresIn}</span>
+                        <span dir="ltr" className="font-mono ltr-data">
+                          {formatCountdown(expiryInfo.diff, lang)}
+                        </span>
                       </>
                     )}
                     {expiryInfo.state === "expired" && (
                       <>
-                        {t.crypto.statusExpired} •{" "}
-                        <span className="font-mono">{formatCountdown(expiryInfo.diff, lang)}</span>
+                        <span>{t.crypto.statusExpired}</span>
+                        <span>•</span>
+                        <span dir="ltr" className="font-mono ltr-data">
+                          {formatCountdown(expiryInfo.diff, lang)}
+                        </span>
                       </>
                     )}
                     {expiryInfo.state === "nbf" && t.crypto.statusNotYetValid}
@@ -417,23 +427,24 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                 <button
                   type="button"
                   onClick={handleGenerateJwt}
-                  className="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-400 border border-indigo-500/30 inline-flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-400 border border-indigo-500/30 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   {t.crypto.loadDemoJwt}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleLoadDemoRsa()}
-                  className="px-3 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-400 border border-violet-500/30 inline-flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-400 border border-violet-500/30 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                 >
-                  <KeyRound className="w-3.5 h-3.5" />
+                  <KeyRound className="w-3.5 h-3.5 shrink-0" />
                   {t.crypto.loadDemoRsJwt}
                 </button>
               </div>
             </div>
 
             <textarea
+              dir="ltr"
               value={jwtToken}
               onChange={(e) => setJwtToken(e.target.value)}
               rows={3}
@@ -443,7 +454,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
 
             {/* Color-coded 3-Part JWT Breakdown Bar */}
             {decoded.validFormat && (
-              <div className="p-2.5 rounded-lg bg-canvas border border-stroke font-mono text-[11px] break-all ltr-data leading-5">
+              <div
+                dir="ltr"
+                className="p-2.5 rounded-lg bg-canvas border border-stroke font-mono text-[11px] break-all ltr-data leading-5"
+              >
                 <span className="text-rose-400 font-semibold">{decoded.rawHeader}</span>
                 <span className="text-ink-muted">.</span>
                 <span className="text-violet-400 font-semibold">{decoded.rawPayload}</span>
@@ -484,17 +498,28 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                     </button>
                   )}
                 </div>
-                <pre className="p-3 rounded-lg bg-canvas border border-stroke font-mono text-xs text-rose-300 overflow-x-auto ltr-data">
+                <pre
+                  dir="ltr"
+                  className="p-3 rounded-lg bg-canvas border border-stroke font-mono text-xs text-rose-300 overflow-x-auto ltr-data"
+                >
                   {decoded.header ? JSON.stringify(decoded.header, null, 2) : "—"}
                 </pre>
               </div>
 
-              {/* HS256/384/512 Signature Verifier */}
+              {/* Dynamic HMAC / Asymmetric Signature Verifier */}
               <div className="rounded-xl bg-canvas-elevated border border-stroke p-4 shadow-panel space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-amber-500">
-                    {t.crypto.signatureTitle}
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-amber-500">
+                      {t.crypto.signatureTitle}
+                    </span>
+                    <span
+                      dir="ltr"
+                      className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-[10px] font-bold text-amber-500 ltr-data"
+                    >
+                      {decoded.validFormat && decoded.alg ? decoded.alg : "HS256/384/512"}
+                    </span>
+                  </div>
                   {verifyState.checked && verifyState.supported && (
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 border ${
@@ -506,12 +531,15 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                       {verifyState.verified ? (
                         <>
                           <ShieldCheck className="w-3 h-3" />
-                          {t.crypto.sigVerified} ({verifyState.alg})
+                          <span>{t.crypto.sigVerified}</span>
+                          <span dir="ltr" className="font-mono ltr-data">
+                            ({verifyState.alg})
+                          </span>
                         </>
                       ) : (
                         <>
                           <ShieldX className="w-3 h-3" />
-                          {t.crypto.sigInvalid}
+                          <span>{t.crypto.sigInvalid}</span>
                         </>
                       )}
                     </span>
@@ -525,6 +553,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                         {t.crypto.verifyPemLabel}
                       </label>
                       <textarea
+                        dir="ltr"
                         value={verifyPublicKeyPem}
                         onChange={(e) => setVerifyPublicKeyPem(e.target.value)}
                         rows={4}
@@ -546,6 +575,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                         {t.crypto.verifySecretLabel}
                       </label>
                       <input
+                        dir="ltr"
                         type="text"
                         value={verifySecret}
                         onChange={(e) => setVerifySecret(e.target.value)}
@@ -588,7 +618,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                     </button>
                   )}
                 </div>
-                <pre className="p-3.5 rounded-lg bg-canvas border border-stroke font-mono text-xs text-violet-300 overflow-auto max-h-[240px] ltr-data">
+                <pre
+                  dir="ltr"
+                  className="p-3.5 rounded-lg bg-canvas border border-stroke font-mono text-xs text-violet-300 overflow-auto max-h-[240px] ltr-data"
+                >
                   {decoded.payload ? JSON.stringify(decoded.payload, null, 2) : "—"}
                 </pre>
               </div>
@@ -643,9 +676,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                       {t.crypto.algLabel}
                     </label>
                     <select
+                      dir="ltr"
                       value={builderAlg}
                       onChange={(e) => setBuilderAlg(e.target.value as JwtAlgorithm)}
-                      className="w-full h-10 px-3 rounded-lg bg-canvas border border-stroke font-mono text-xs text-ink outline-none"
+                      className="w-full h-10 px-3 rounded-lg bg-canvas border border-stroke font-mono text-xs text-ink outline-none ltr-data"
                     >
                       <option value="HS256">HS256</option>
                       <option value="HS384">HS384</option>
@@ -657,9 +691,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                       {t.crypto.expiryPresetLabel}
                     </label>
                     <select
+                      dir="ltr"
                       value={builderExpirySec}
                       onChange={(e) => setBuilderExpirySec(Number(e.target.value))}
-                      className="w-full h-10 px-3 rounded-lg bg-canvas border border-stroke font-mono text-xs text-ink outline-none"
+                      className="w-full h-10 px-3 rounded-lg bg-canvas border border-stroke font-mono text-xs text-ink outline-none ltr-data"
                     >
                       {EXPIRY_PRESETS.map((p) => (
                         <option key={p.label} value={p.seconds}>
@@ -675,6 +710,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                     {t.crypto.builderSecretLabel}
                   </label>
                   <input
+                    dir="ltr"
                     type="text"
                     value={builderSecret}
                     onChange={(e) => setBuilderSecret(e.target.value)}
@@ -688,6 +724,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                   {t.crypto.builderPayloadLabel}
                 </label>
                 <textarea
+                  dir="ltr"
                   value={builderPayload}
                   onChange={(e) => setBuilderPayload(e.target.value)}
                   rows={5}
@@ -713,6 +750,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                 {t.crypto.hashInputLabel}
               </label>
               <textarea
+                dir="ltr"
                 value={hashInput}
                 onChange={(e) => setHashInput(e.target.value)}
                 rows={4}
@@ -727,6 +765,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                   {t.crypto.hmacSecretLabel}
                 </label>
                 <input
+                  dir="ltr"
                   type="text"
                   value={hmacSecret}
                   onChange={(e) => setHmacSecret(e.target.value)}
@@ -739,9 +778,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                   {t.crypto.encodingLabel}
                 </label>
                 <select
+                  dir="ltr"
                   value={encoding}
                   onChange={(e) => setEncoding(e.target.value as HashEncoding)}
-                  className="w-full h-10 px-3 rounded-lg bg-canvas border border-stroke outline-none font-mono text-xs text-ink"
+                  className="w-full h-10 px-3 rounded-lg bg-canvas border border-stroke outline-none font-mono text-xs text-ink ltr-data"
                 >
                   <option value="hex-lower">hex (lowercase)</option>
                   <option value="hex-upper">HEX (UPPERCASE)</option>
@@ -777,7 +817,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                 className="rounded-xl bg-canvas-elevated border border-stroke p-4 shadow-panel space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`font-mono text-xs font-bold ltr-data ${item.accent}`}>
+                  <span dir="ltr" className={`font-mono text-xs font-bold ltr-data ${item.accent}`}>
                     {item.label}
                   </span>
                   {item.value && (
@@ -801,7 +841,12 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                   )}
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-canvas border border-stroke font-mono text-[11px] break-all text-ink-secondary ltr-data min-h-[42px]">
+                <div
+                  dir={item.value ? "ltr" : undefined}
+                  className={`p-2.5 rounded-lg bg-canvas border border-stroke font-mono text-[11px] break-all text-ink-secondary min-h-[42px] ${
+                    item.value ? "ltr-data" : "font-sans"
+                  }`}
+                >
                   {item.value ||
                     (item.needsSecret ? t.crypto.enterSecretForHmac : "—")}
                 </div>
@@ -837,6 +882,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
             </div>
 
             <input
+              dir="ltr"
               type="text"
               value={compareInput}
               onChange={(e) => setCompareInput(e.target.value)}
@@ -861,6 +907,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                 {t.crypto.encodeInputLabel}
               </label>
               <textarea
+                dir="ltr"
                 value={encodeInput}
                 onChange={(e) => setEncodeInput(e.target.value)}
                 rows={4}
@@ -917,7 +964,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
 
             {encodeOutput && (
               <div className="p-3 rounded-lg bg-canvas border border-stroke flex items-start justify-between gap-2">
-                <pre className="font-mono text-xs text-emerald-400 break-all whitespace-pre-wrap ltr-data flex-1">
+                <pre
+                  dir="ltr"
+                  className="font-mono text-xs text-emerald-400 break-all whitespace-pre-wrap ltr-data flex-1"
+                >
                   {encodeOutput}
                 </pre>
                 <button
@@ -936,8 +986,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-lg bg-canvas-subtle border border-stroke space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-indigo-400">UUID v4 (CSPRNG)</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span dir="ltr" className="font-mono text-xs font-bold text-indigo-400 ltr-data">
+                    UUID v4 (CSPRNG)
+                  </span>
                   <button
                     type="button"
                     onClick={() => setUuidValue(generateUuidV4())}
@@ -947,7 +999,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                     {t.crypto.genUuidBtn}
                   </button>
                 </div>
-                <div className="p-2.5 rounded bg-canvas border border-stroke font-mono text-xs text-ink ltr-data flex items-center justify-between gap-2 min-h-[38px]">
+                <div
+                  dir="ltr"
+                  className="p-2.5 rounded bg-canvas border border-stroke font-mono text-xs text-ink ltr-data flex items-center justify-between gap-2 min-h-[38px]"
+                >
                   <span className="truncate">{uuidValue || "—"}</span>
                   {uuidValue && (
                     <button
@@ -963,7 +1018,7 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
 
               <div className="p-4 rounded-lg bg-canvas-subtle border border-stroke space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div dir="ltr" className="flex items-center gap-2 ltr-data">
                     <select
                       value={secretFormat}
                       onChange={(e) => setSecretFormat(e.target.value as SecretGenFormat)}
@@ -993,7 +1048,10 @@ export function CryptoLabPanel({ t, lang }: CryptoLabPanelProps) {
                     {t.crypto.genSecretBtn}
                   </button>
                 </div>
-                <div className="p-2.5 rounded bg-canvas border border-stroke font-mono text-xs text-emerald-400 ltr-data flex items-center justify-between gap-2 min-h-[38px]">
+                <div
+                  dir="ltr"
+                  className="p-2.5 rounded bg-canvas border border-stroke font-mono text-xs text-emerald-400 ltr-data flex items-center justify-between gap-2 min-h-[38px]"
+                >
                   <span className="break-all flex-1">{generatedSecret || "—"}</span>
                   {generatedSecret && (
                     <button

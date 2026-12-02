@@ -578,10 +578,11 @@ export function SecretsVaultPanel({
                   className="text-xs text-indigo-400 hover:underline inline-flex items-center gap-1"
                 >
                   <Upload className="w-3.5 h-3.5" />
-                  Upload .env file
+                  {t.vault.uploadEnvFile}
                 </button>
               </div>
               <textarea
+                dir="ltr"
                 value={envPasteText}
                 onChange={(e) => setEnvPasteText(e.target.value)}
                 rows={4}
@@ -625,6 +626,7 @@ export function SecretsVaultPanel({
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5">
               <input
+                dir="ltr"
                 type="text"
                 value={newKey}
                 onChange={(e) => setNewKey(e.target.value)}
@@ -632,6 +634,7 @@ export function SecretsVaultPanel({
                 className="sm:w-1/3 h-10 px-3 rounded-lg bg-canvas border border-stroke focus:border-indigo-500 outline-none text-xs font-mono font-semibold text-amber-500 placeholder:text-ink-muted ltr-data"
               />
               <input
+                dir="ltr"
                 type="password"
                 value={newValue}
                 onChange={(e) => setNewValue(e.target.value)}
@@ -656,87 +659,180 @@ export function SecretsVaultPanel({
                 {t.vault.noSecretsInEnv}
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="bg-canvas-subtle border-b border-stroke text-ink-muted text-[11px] uppercase tracking-wider">
-                      <th className="py-2.5 px-4 text-start font-semibold">{t.common.key}</th>
-                      <th className="py-2.5 px-4 text-start font-semibold">{t.common.value}</th>
-                      <th className="py-2.5 px-4 text-end font-semibold">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stroke">
-                    {activeList.map((secret) => {
-                      const revealed = Boolean(revealedIds[secret.id]);
-                      const templateRef = `{{${secret.key}}}`;
-                      return (
-                        <tr key={secret.id} className="hover:bg-canvas-subtle/60 transition-colors">
-                          <td className="py-3 px-4 font-mono font-bold text-amber-500 ltr-data whitespace-nowrap">
+              <>
+                {/* Mobile Card Layout (< 640px) — Zero Horizontal Overflow */}
+                <div className="sm:hidden divide-y divide-stroke">
+                  {activeList.map((secret) => {
+                    const revealed = Boolean(revealedIds[secret.id]);
+                    const templateRef = `{{${secret.key}}}`;
+                    return (
+                      <div key={`mob-${secret.id}`} className="p-3.5 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            dir="ltr"
+                            className="font-mono text-xs font-bold text-amber-500 ltr-data truncate"
+                          >
                             {secret.key}
-                          </td>
-                          <td className="py-3 px-4 font-mono text-ink-secondary ltr-data break-all">
-                            {revealed ? secret.value : "••••••••••••••••••••"}
-                          </td>
-                          <td className="py-3 px-4">
-                            <div className="flex items-center justify-end gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setRevealedIds((prev) => ({
-                                    ...prev,
-                                    [secret.id]: !prev[secret.id],
-                                  }))
-                                }
-                                className="p-1.5 rounded-md bg-canvas-subtle hover:bg-stroke border border-stroke text-ink-secondary hover:text-ink"
-                                title={revealed ? t.vault.hide : t.vault.reveal}
-                              >
-                                {revealed ? (
-                                  <EyeOff className="w-3.5 h-3.5" />
-                                ) : (
-                                  <Eye className="w-3.5 h-3.5" />
-                                )}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleCopy(`tpl-${secret.id}`, templateRef)}
-                                className="px-2 py-1 rounded-md bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/30 text-violet-400 font-mono text-[10px] inline-flex items-center gap-1 ltr-data"
-                                title={t.vault.copyTemplate}
-                              >
-                                {copiedId === `tpl-${secret.id}` ? (
-                                  <Check className="w-3 h-3 text-emerald-500" />
-                                ) : (
-                                  <Copy className="w-3 h-3" />
-                                )}
-                                {templateRef}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleCopy(`val-${secret.id}`, secret.value)}
-                                className="p-1.5 rounded-md bg-canvas-subtle hover:bg-stroke border border-stroke text-ink-secondary hover:text-ink"
-                                title={t.common.copy}
-                              >
-                                {copiedId === `val-${secret.id}` ? (
-                                  <Check className="w-3.5 h-3.5 text-emerald-500" />
-                                ) : (
-                                  <Copy className="w-3.5 h-3.5" />
-                                )}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteSecret(secret.id)}
-                                className="p-1.5 rounded-md bg-canvas-subtle hover:bg-rose-500/15 border border-stroke text-ink-muted hover:text-rose-500"
-                                title={t.common.delete}
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                          </span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRevealedIds((prev) => ({
+                                  ...prev,
+                                  [secret.id]: !prev[secret.id],
+                                }))
+                              }
+                              className="p-1.5 rounded-md bg-canvas-subtle hover:bg-stroke border border-stroke text-ink-secondary hover:text-ink"
+                              title={revealed ? t.vault.hide : t.vault.reveal}
+                            >
+                              {revealed ? (
+                                <EyeOff className="w-3.5 h-3.5" />
+                              ) : (
+                                <Eye className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(`mob-val-${secret.id}`, secret.value)}
+                              className="p-1.5 rounded-md bg-canvas-subtle hover:bg-stroke border border-stroke text-ink-secondary hover:text-ink"
+                              title={t.common.copy}
+                            >
+                              {copiedId === `mob-val-${secret.id}` ? (
+                                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteSecret(secret.id)}
+                              className="p-1.5 rounded-md bg-canvas-subtle hover:bg-rose-500/15 border border-stroke text-ink-muted hover:text-rose-500"
+                              title={t.common.delete}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div
+                          dir="ltr"
+                          className="p-2 rounded-lg bg-canvas border border-stroke font-mono text-[11px] text-ink-secondary break-all ltr-data"
+                        >
+                          {revealed ? secret.value : "••••••••••••••••••••"}
+                        </div>
+
+                        <div className="flex items-center justify-end">
+                          <button
+                            type="button"
+                            dir="ltr"
+                            onClick={() => handleCopy(`mob-tpl-${secret.id}`, templateRef)}
+                            className="px-2 py-1 rounded-md bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/30 text-violet-400 font-mono text-[10px] inline-flex items-center gap-1 ltr-data"
+                            title={t.vault.copyTemplate}
+                          >
+                            {copiedId === `mob-tpl-${secret.id}` ? (
+                              <Check className="w-3 h-3 text-emerald-500" />
+                            ) : (
+                              <Copy className="w-3 h-3" />
+                            )}
+                            {templateRef}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop & Tablet Table (>= 640px) */}
+                <div className="hidden sm:block overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="bg-canvas-subtle border-b border-stroke text-ink-muted text-[11px] uppercase tracking-wider">
+                        <th className="py-2.5 px-4 text-start font-semibold">{t.common.key}</th>
+                        <th className="py-2.5 px-4 text-start font-semibold">{t.common.value}</th>
+                        <th className="py-2.5 px-4 text-end font-semibold">{t.common.actions}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stroke">
+                      {activeList.map((secret) => {
+                        const revealed = Boolean(revealedIds[secret.id]);
+                        const templateRef = `{{${secret.key}}}`;
+                        return (
+                          <tr key={secret.id} className="hover:bg-canvas-subtle/60 transition-colors">
+                            <td
+                              dir="ltr"
+                              className="py-3 px-4 font-mono font-bold text-amber-500 ltr-data whitespace-nowrap"
+                            >
+                              {secret.key}
+                            </td>
+                            <td
+                              dir="ltr"
+                              className="py-3 px-4 font-mono text-ink-secondary ltr-data break-all"
+                            >
+                              {revealed ? secret.value : "••••••••••••••••••••"}
+                            </td>
+                            <td className="py-3 px-4">
+                              <div className="flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setRevealedIds((prev) => ({
+                                      ...prev,
+                                      [secret.id]: !prev[secret.id],
+                                    }))
+                                  }
+                                  className="p-1.5 rounded-md bg-canvas-subtle hover:bg-stroke border border-stroke text-ink-secondary hover:text-ink"
+                                  title={revealed ? t.vault.hide : t.vault.reveal}
+                                >
+                                  {revealed ? (
+                                    <EyeOff className="w-3.5 h-3.5" />
+                                  ) : (
+                                    <Eye className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                                <button
+                                  type="button"
+                                  dir="ltr"
+                                  onClick={() => handleCopy(`tpl-${secret.id}`, templateRef)}
+                                  className="px-2 py-1 rounded-md bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/30 text-violet-400 font-mono text-[10px] inline-flex items-center gap-1 ltr-data"
+                                  title={t.vault.copyTemplate}
+                                >
+                                  {copiedId === `tpl-${secret.id}` ? (
+                                    <Check className="w-3 h-3 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="w-3 h-3" />
+                                  )}
+                                  {templateRef}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(`val-${secret.id}`, secret.value)}
+                                  className="p-1.5 rounded-md bg-canvas-subtle hover:bg-stroke border border-stroke text-ink-secondary hover:text-ink"
+                                  title={t.common.copy}
+                                >
+                                  {copiedId === `val-${secret.id}` ? (
+                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteSecret(secret.id)}
+                                  className="p-1.5 rounded-md bg-canvas-subtle hover:bg-rose-500/15 border border-stroke text-ink-muted hover:text-rose-500"
+                                  title={t.common.delete}
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
 
@@ -758,7 +854,7 @@ export function SecretsVaultPanel({
                   <div className="text-[10px] font-sans text-ink-muted mb-1">
                     {t.vault.cipherMeta}
                   </div>
-                  <div className="text-indigo-400 font-semibold ltr-data">
+                  <div dir="ltr" className="text-indigo-400 font-semibold ltr-data">
                     AES-256-GCM • {encryptedEnvelope.kdf} ({encryptedEnvelope.iterations.toLocaleString()})
                   </div>
                 </div>
@@ -766,13 +862,17 @@ export function SecretsVaultPanel({
                   <div className="text-[10px] font-sans text-ink-muted mb-1">
                     {t.vault.saltLabel}
                   </div>
-                  <div className="text-amber-500 truncate ltr-data">{encryptedEnvelope.salt}</div>
+                  <div dir="ltr" className="text-amber-500 truncate ltr-data">
+                    {encryptedEnvelope.salt}
+                  </div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-canvas border border-stroke">
                   <div className="text-[10px] font-sans text-ink-muted mb-1">
                     {t.vault.ivLabel}
                   </div>
-                  <div className="text-violet-400 truncate ltr-data">{encryptedEnvelope.iv}</div>
+                  <div dir="ltr" className="text-violet-400 truncate ltr-data">
+                    {encryptedEnvelope.iv}
+                  </div>
                 </div>
               </div>
 
@@ -780,7 +880,10 @@ export function SecretsVaultPanel({
                 <div className="text-[10px] font-sans text-ink-muted mb-1">
                   {t.vault.ciphertextPreview}
                 </div>
-                <div className="text-[11px] font-mono text-ink-secondary break-all line-clamp-2 ltr-data">
+                <div
+                  dir="ltr"
+                  className="text-[11px] font-mono text-ink-secondary break-all line-clamp-2 ltr-data"
+                >
                   {encryptedEnvelope.ciphertext}
                 </div>
               </div>

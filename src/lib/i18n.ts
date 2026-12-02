@@ -53,6 +53,8 @@ export const translations = {
       download: "Download",
       import: "Import",
       export: "Export",
+      actions: "Actions",
+      secretSingular: "secret",
       secretsCount: "secrets",
     },
     runner: {
@@ -168,6 +170,7 @@ export const translations = {
       statusEncrypted: "Encrypted & synced to localStorage",
       importEncSuccess: "Encrypted vault file loaded — enter its Master Passphrase to unlock.",
       importEncInvalid: "Invalid .devvault.enc file format.",
+      uploadEnvFile: "Upload .env file",
       cloudNoticeTitle: "100% Client-Side Browser Encryption (Cloud Web Mode)",
       cloudNoticeDesc:
         "All AES-256-GCM encryption runs strictly inside your browser. Neither your Master Passphrase nor plaintext secrets are ever transmitted or stored on any server. Install Windows Desktop (.exe) for offline workspaces and localhost API testing.",
@@ -186,7 +189,7 @@ export const translations = {
     crypto: {
       title: "JWT Inspector & HMAC / SHA Crypto Workbench",
       subtitle:
-        "100% offline Web Crypto API toolkit: decode & verify HS256/384/512 JWTs with live expiry countdown, generate signed tokens, and compare cryptographic hashes.",
+        "100% offline Web Crypto API toolkit: decode & verify HS256/RS256/ES256 JWTs with live expiry countdown, generate signed tokens, and compare cryptographic hashes.",
       tabJwt: "JWT Decoder & Signer",
       tabHash: "SHA & HMAC Digests",
       jwtInputTitle: "Encoded JWT Token",
@@ -194,7 +197,7 @@ export const translations = {
       loadDemoJwt: "Generate Fresh HS256 Token",
       headerTitle: "Decoded Header",
       payloadTitle: "Decoded Payload",
-      signatureTitle: "Signature & HS256 Verification",
+      signatureTitle: "Signature Verification",
       statusValid: "VALID TOKEN",
       statusExpired: "EXPIRED TOKEN",
       statusNotYetValid: "NOT YET VALID",
@@ -294,6 +297,8 @@ export const translations = {
       download: "تنزيل",
       import: "استيراد",
       export: "تصدير",
+      actions: "إجراءات",
+      secretSingular: "متغير",
       secretsCount: "متغيرات",
     },
     runner: {
@@ -409,6 +414,7 @@ export const translations = {
       statusEncrypted: "مشفّر ومحفوظ في localStorage",
       importEncSuccess: "تم تحميل ملف الخزنة المشفر — أدخل كلمة السر الرئيسية لفتحه.",
       importEncInvalid: "صيغة ملف .devvault.enc غير صالحة.",
+      uploadEnvFile: "رفع ملف .env",
       cloudNoticeTitle: "تشفير محلي 100% داخل متصفحك (وضع الويب السحابي)",
       cloudNoticeDesc:
         "كافة عمليات AES-256-GCM تتم داخل المتصفح فقط؛ ولا يُرسل مفتاح التشفير أو الأسرار الصريحة إلى أي خادم. للعمل أوفلاين بالكامل واختبار خوادم localhost استخدم نسخة الويندوز (.exe).",
@@ -427,7 +433,7 @@ export const translations = {
     crypto: {
       title: "مختبر فحص الـ JWT وتوقيعات الـ HMAC و SHA",
       subtitle:
-        "أدوات تشفير محلية 100% عبر Web Crypto API: فك تشفير وفحص توقيع HS256 وتوليد JWT جديد مع عدّاد صلاحية حي، وحساب ومقارنة التوقيعات الرقمية.",
+        "أدوات تشفير محلية 100% عبر Web Crypto API: فك تشفير وفحص توقيع HS256 و RS256 و ES256 وتوليد JWT جديد مع عدّاد صلاحية حي، وحساب ومقارنة التوقيعات الرقمية.",
       tabJwt: "فحص وتوليد JWT",
       tabHash: "توقيعات SHA و HMAC",
       jwtInputTitle: "رمز الـ JWT المشفر",
@@ -435,7 +441,7 @@ export const translations = {
       loadDemoJwt: "توليد JWT موقع بـ HS256",
       headerTitle: "ترويسة الرمز (Header)",
       payloadTitle: "البيانات المفكوكة (Payload)",
-      signatureTitle: "التوقيع الرقمي والتحقق من HS256",
+      signatureTitle: "التحقق من التوقيع الرقمي",
       statusValid: "رمز صالح (VALID)",
       statusExpired: "منتهي الصلاحية (EXPIRED)",
       statusNotYetValid: "غير نشط بعد",

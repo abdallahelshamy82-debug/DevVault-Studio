@@ -1,6 +1,6 @@
 {
   "name": "devvault-studio",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "DevVault Studio — Offline-First API Runner, AES-256 Secrets Vault & Crypto Workbench",
   "author": "Magixa <support@magixa.tech>",
   "license": "MIT",

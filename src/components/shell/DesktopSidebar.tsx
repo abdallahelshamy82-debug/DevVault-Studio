@@ -88,8 +88,13 @@ export function DesktopSidebar({
     >
       <div className="p-3 space-y-5 overflow-y-auto">
         <div>
-          <div className="px-2.5 mb-2 text-[10px] font-bold uppercase tracking-wider text-ink-muted">
-            <span dir={proseDir}>{t.nav.sectionWorkbench}</span>
+          <div
+            dir={proseDir}
+            className={`px-2.5 mb-2 text-[10px] font-bold uppercase tracking-wider text-ink-muted ${
+              isAr ? "text-right" : "text-left"
+            }`}
+          >
+            {t.nav.sectionWorkbench}
           </div>
           <nav className="space-y-1">
             {navItems.map((item) => {
@@ -100,7 +105,7 @@ export function DesktopSidebar({
                   key={item.key}
                   type="button"
                   onClick={() => handleSelect(item.key)}
-                  className={`relative w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors ${
+                  className={`relative w-full px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors ${
                     isActive
                       ? "text-ink"
                       : "text-ink-secondary hover:text-ink hover:bg-canvas-subtle/70"
@@ -118,13 +123,14 @@ export function DesktopSidebar({
                       isActive ? "text-indigo-400" : "text-ink-muted"
                     }`}
                   />
-                  <div className="relative z-10 min-w-0 flex-1 text-left">
-                    <div className="text-xs font-semibold truncate">
-                      <span dir={proseDir}>{item.label}</span>
-                    </div>
-                    <div className="text-[10px] text-ink-muted truncate mt-0.5">
-                      <span dir={proseDir}>{item.sub}</span>
-                    </div>
+                  <div
+                    dir={proseDir}
+                    className={`relative z-10 min-w-0 flex-1 ${
+                      isAr ? "text-right" : "text-left"
+                    }`}
+                  >
+                    <div className="text-xs font-semibold truncate">{item.label}</div>
+                    <div className="text-[10px] text-ink-muted truncate mt-0.5">{item.sub}</div>
                   </div>
                 </button>
               );
@@ -141,7 +147,10 @@ export function DesktopSidebar({
           className="w-full text-left p-3 rounded-xl bg-canvas border border-stroke hover:border-indigo-500/40 transition-colors space-y-2"
         >
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-muted">
+            <span
+              dir="ltr"
+              className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-muted ltr-data"
+            >
               {vaultUnlocked ? (
                 <Unlock className="w-3 h-3 text-emerald-500" />
               ) : (
@@ -159,20 +168,35 @@ export function DesktopSidebar({
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] font-mono ltr-data">
-            <span className="text-ink-secondary">{activeEnvName}</span>
-            <span className="text-indigo-400 font-semibold">
-              {activeSecretsCount} {t.common.secretsCount}
+          <div className="flex items-center justify-between text-[11px] font-mono">
+            <span dir="ltr" className="text-ink-secondary ltr-data">
+              {activeEnvName}
+            </span>
+            <span dir={proseDir} className="text-indigo-400 font-semibold">
+              <span dir="ltr" className="ltr-data">
+                {activeSecretsCount}
+              </span>{" "}
+              {activeSecretsCount === 1 ? t.common.secretSingular : t.common.secretsCount}
             </span>
           </div>
         </button>
 
         {!isElectron && (
           <div className="p-3 rounded-xl bg-gradient-to-br from-indigo-500/10 to-violet-500/10 border border-indigo-500/25 space-y-2">
-            <div dir={proseDir} className="text-[11px] font-bold text-ink leading-snug">
+            <div
+              dir={proseDir}
+              className={`text-[11px] font-bold text-ink leading-snug ${
+                isAr ? "text-right" : "text-left"
+              }`}
+            >
               {t.controls.desktopPromoTitle}
             </div>
-            <p dir={proseDir} className="text-[10px] text-ink-secondary leading-relaxed">
+            <p
+              dir={proseDir}
+              className={`text-[10px] text-ink-secondary leading-relaxed ${
+                isAr ? "text-right" : "text-left"
+              }`}
+            >
               {t.controls.desktopPromoDesc}
             </p>
             <a
