@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# electron build
+/dist-electron/
+/.test-dist/
+
+# misc
+.DS_Store
+*.pem
+*.enc
+.env*.local
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts

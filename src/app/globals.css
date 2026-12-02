@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f5f5fa;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #ececf5;
+  --border-default: #d8d8e8;
+  --border-strong: #bebed8;
+  --text-primary: #0f1020;
+  --text-secondary: #484a66;
+  --text-muted: #6c6e8a;
+  --grid-dot: rgba(79, 70, 229, 0.08);
+}
+
+.dark {
+  --bg-canvas: #09090e;
+  --bg-elevated: #11111a;
+  --bg-subtle: #171724;
+  --border-default: #242438;
+  --border-strong: #353552;
+  --text-primary: #f4f4fa;
+  --text-secondary: #a1a3c2;
+  --text-muted: #6e7094;
+  --grid-dot: rgba(139, 92, 246, 0.085);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.vault-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Native Electron frameless titlebar drag regions */
+.electron-drag {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.electron-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Precision Desktop Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+/* Force crisp LTR rendering for URLs, JSON, hashes, JWTs, and code inside RTL layouts */
+.ltr-data {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
